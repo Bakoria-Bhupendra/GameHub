@@ -14,9 +14,9 @@ const GameGrid = ({ gameQuery }: Props) => {
   const { data, error, loading } = useGames(gameQuery);
   const skeletons = [1, 2, 3, 4, 5, 6];
 
-  return (
-    <>
-      {error && <Text color="red">{error}</Text>}
+  if (error) return <Text color="red">{error}</Text>;
+
+  return ( 
       <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={6} padding="10px" >
         {loading &&
           skeletons.map((skeleton) => (
@@ -30,7 +30,6 @@ const GameGrid = ({ gameQuery }: Props) => {
           </GameCardContainer>
         ))}
       </SimpleGrid>
-    </>
   );
 };
 
