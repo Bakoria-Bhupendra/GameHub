@@ -1,6 +1,6 @@
 import type { GameQuery } from "@/App";
 import useData from "./useData";
-import type { Genre } from "./useGenres";
+
 
 export interface Platform {
   id: number;
@@ -16,11 +16,6 @@ export interface Game {
   parent_platforms: { platform: Platform }[];
   metacritic: number;
 }
-
-
-
-
-
 
 
 const useGames = (gameQuery: GameQuery) => useData<Game>("/games",
